@@ -1,7 +1,6 @@
             package registry
 
             import (
-	"runtime"
 	"sync/atomic"
 )
 
@@ -12,10 +11,8 @@
             func New() *Registry { return &Registry{} }
 
             func (r *Registry) Register() {
-            	cur := r.count.Load()
-            	runtime.Gosched()
-            	r.count.Store(cur + 1)
-            }
+	r.count.Add(1)
+}
 
             func (r *Registry) Len() int { return int(r.count.Load()) }
 
