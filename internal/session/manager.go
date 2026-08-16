@@ -9,7 +9,6 @@ import (
 
 type Manager struct {
 	Reg *registry.Registry
-	n   int
 }
 
 func NewManager() *Manager {
@@ -18,8 +17,7 @@ func NewManager() *Manager {
 
 func (m *Manager) Login(user string) model.Session {
 	m.Reg.Register()
-	m.n++
-	return model.Session{ID: fmt.Sprintf("s-%d", m.n), UserID: user}
+	return model.Session{ID: fmt.Sprintf("s-%d", m.Reg.Len()), UserID: user}
 }
 
 func (m *Manager) Online() int { return m.Reg.Len() }
